@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaymaish Vet — Modern Veterinary Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --teal: #0ABFBC;
+    --teal-dark: #089a97;
+    --teal-glow: rgba(10,191,188,0.18);
+    --navy: #0B1F3A;
+    --navy-light: #112a4e;
+    --green: #3DD68C;
+    --green-light: rgba(61,214,140,0.12);
+    --white: #FFFFFF;
+    --gray-bg: #F5F7FA;
+    --gray-light: #EEF1F6;
+    --gray-border: #DDE3ED;
+    --text-main: #0B1F3A;
+    --text-muted: #5A6880;
+    --text-light: #8A97AB;
+    --radius: 10px;
+    --radius-lg: 18px;
+    --shadow: 0 4px 24px rgba(11,31,58,0.08);
+    --shadow-teal: 0 0 0 3px rgba(10,191,188,0.25);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --transition: all 0.28s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--text-main);
+    background: var(--white);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ——— UTILITY ——— */
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .section { padding: 90px 0; }
+  .section-alt { background: var(--gray-bg); }
+  .tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    background: var(--teal-glow);
+    border: 1px solid rgba(10,191,188,0.3);
+    border-radius: 100px;
+    padding: 5px 14px;
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+  .section-header { margin-bottom: 54px; }
+  .section-header.center { text-align: center; }
+  .section-header.center .section-sub { margin: 0 auto; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    padding: 13px 26px;
+    border-radius: var(--radius);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--teal);
+    color: var(--white);
+    border-color: var(--teal);
+  }
+  .btn-primary:hover {
+    background: var(--teal-dark);
+    border-color: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(10,191,188,0.35);
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--navy);
+    border-color: var(--gray-border);
+  }
+  .btn-outline:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    transform: translateY(-2px);
+  }
+  .btn-white {
+    background: var(--white);
+    color: var(--navy);
+    border-color: var(--white);
+  }
+  .btn-white:hover {
+    background: var(--teal);
+    color: var(--white);
+    border-color: var(--teal);
+    transform: translateY(-2px);
+  }
+
+  /* ——— NAV ——— */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-border);
+    box-shadow: 0 2px 12px rgba(11,31,58,0.06);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--navy);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo span { color: var(--teal); }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: var(--navy);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-icon svg { width: 20px; height: 20px; fill: var(--teal); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: var(--transition);
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--teal);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta { margin-left: 12px; }
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: var(--transition);
+  }
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 70px 0 0 0;
+    background: var(--white);
+    z-index: 998;
+    padding: 32px 28px;
+    border-top: 1px solid var(--gray-border);
+    flex-direction: column;
+    gap: 24px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--navy);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gray-light);
+    padding-bottom: 16px;
+  }
+
+  /* ——— HERO ——— */
+  #home {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 80px;
+    min-height: 92vh;
+    display: flex;
+    align-items: center;
+  }
+  .hero-grid-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(10,191,188,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,191,188,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(10,191,188,0.15) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(10,191,188,0.12);
+    border: 1px solid rgba(10,191,188,0.3);
+    border-radius: 100px;
+    padding: 6px 14px 6px 8px;
+    margin-bottom: 24px;
+  }
+  .hero-badge-dot {
+    width: 8px; height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.4); }
+  }
+  .hero-badge span {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 20px;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--teal);
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.75;
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+  .hero-img-wrap {
+    position: relative;
+  }
+  .hero-img-main {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 2px solid rgba(10,191,188,0.25);
+    display: block;
+  }
+  .hero-img-card {
+    position: absolute;
+    bottom: -20px;
+    left: -28px;
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 200px;
+  }
+  .hero-img-card-icon {
+    width: 42px; height: 42px;
+    background: var(--teal-glow);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-img-card-icon i { color: var(--teal); font-size: 18px; }
+  .hero-img-card-text strong {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy);
+  }
+  .hero-img-card-text span { font-size: 12px; color: var(--text-muted); }
+  .hero-img-tag {
+    position: absolute;
+    top: 20px;
+    right: -14px;
+    background: var(--green);
+    color: var(--navy);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 100px;
+  }
+
+  /* ——— SERVICES PREVIEW ——— */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service-card {
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    background: var(--white);
+    transition: var(--transition);
+    cursor: default;
+  }
+  .service-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px var(--teal-glow), var(--shadow);
+    transform: translateY(-4px);
+  }
+  .service-icon {
+    width: 54px; height: 54px;
+    background: var(--gray-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    transition: var(--transition);
+  }
+  .service-card:hover .service-icon {
+    background: var(--teal-glow);
+  }
+  .service-icon i { font-size: 22px; color: var(--teal); }
+  .service-card h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .service-card p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  /* ——— PROCESS ——— */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 38px;
+    left: 12.5%;
+    width: 75%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal) 0%, var(--green) 100%);
+    z-index: 0;
+  }
+  .process-step {
+    text-align: center;
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num {
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2.5px solid var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--teal);
+    position: relative;
+  }
+  .step-num i { font-size: 26px; }
+  .step-num::after {
+    content: attr(data-num);
+    position: absolute;
+    top: -8px; right: -8px;
+    width: 24px; height: 24px;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+  }
+  .process-step h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .process-step p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ——— WHY CHOOSE US ——— */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .why-img {
+    position: relative;
+  }
+  .why-img img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    display: block;
+  }
+  .why-img-badge {
+    position: absolute;
+    bottom: 24px; right: 24px;
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 16px 22px;
+    text-align: center;
+  }
+  .why-img-badge strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--teal);
+  }
+  .why-img-badge span { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .why-features { display: flex; flex-direction: column; gap: 20px; }
+  .why-feature {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 20px 22px;
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius);
+    background: var(--white);
+    transition: var(--transition);
+  }
+  .why-feature:hover {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px var(--teal-glow);
+  }
+  .why-feature-icon {
+    width: 46px; height: 46px;
+    flex-shrink: 0;
+    background: var(--teal-glow);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .why-feature-icon i { color: var(--teal); font-size: 18px; }
+  .why-feature h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .why-feature p { font-size: 14px; color: var(--text-muted); }
+
+  /* ——— METRICS ——— */
+  #metrics { background: var(--navy); }
+  .metrics-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+  .metric-item { padding: 20px 0; }
+  .metric-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .metric-num sup { font-size: 24px; }
+  .metric-label {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+  .metric-divider {
+    width: 40px; height: 2px;
+    background: var(--teal);
+    margin: 12px auto;
+    border-radius: 2px;
+  }
+
+  /* ——— TESTIMONIALS ——— */
+  .testi-slider {
+    position: relative;
+    overflow: hidden;
+  }
+  .testi-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .testi-card {
+    min-width: 100%;
+    padding: 44px 48px;
+    background: var(--white);
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .testi-quote { font-size: 40px; color: var(--teal); line-height: 1; margin-bottom: 16px; font-family: Georgia, serif; }
+  .testi-text {
+    font-size: 18px;
+    color: var(--text-main);
+    line-height: 1.75;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--teal-glow);
+    border: 2px solid var(--teal);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .testi-avatar i { color: var(--teal); font-size: 18px; }
+  .testi-author-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--navy);
+  }
+  .testi-author-role { font-size: 13px; color: var(--text-muted); }
+  .testi-stars { color: #F5A623; font-size: 14px; margin-bottom: 4px; }
+  .testi-controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 28px;
+  }
+  .testi-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--gray-border);
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+  }
+  .testi-dot.active {
+    background: var(--teal);
+    transform: scale(1.3);
+  }
+
+  /* ——— ABOUT ——— */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .about-img-wrap { position: relative; }
+  .about-img-main {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    display: block;
+  }
+  .about-img-secondary {
+    position: absolute;
+    bottom: -24px; right: -24px;
+    width: 180px; height: 180px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    border: 4px solid var(--white);
+    box-shadow: var(--shadow);
+  }
+  .mission-vision {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .mv-card {
+    background: var(--gray-bg);
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .mv-card h5 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .mv-card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 54px;
+  }
+  .team-card {
+    text-align: center;
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius-lg);
+    padding: 28px 20px;
+    transition: var(--transition);
+    background: var(--white);
+  }
+  .team-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px var(--teal-glow);
+    transform: translateY(-4px);
+  }
+  .team-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 16px;
+    display: block;
+    border: 3px solid var(--teal);
+  }
+  .team-card h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .team-card p { font-size: 13px; color: var(--text-muted); }
+
+  /* ——— SERVICES DETAILED ——— */
+  .services-detailed { display: flex; flex-direction: column; gap: 28px; }
+  .service-detail-card {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 28px;
+    align-items: center;
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    background: var(--white);
+    transition: var(--transition);
+  }
+  .service-detail-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 4px var(--teal-glow), var(--shadow);
+  }
+  .sdcard-icon {
+    width: 70px; height: 70px;
+    background: var(--teal-glow);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sdcard-icon i { font-size: 28px; color: var(--teal); }
+  .sdcard-info h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .sdcard-info p { font-size: 14px; color: var(--text-muted); margin-bottom: 10px; }
+  .sdcard-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .benefit-tag {
+    font-size: 12px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--teal);
+    background: var(--teal-glow);
+    border: 1px solid rgba(10,191,188,0.25);
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .sdcard-price {
+    text-align: right;
+    min-width: 120px;
+  }
+  .price-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+  .price-value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  /* ——— BOOKING ——— */
+  .booking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .booking-info h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .booking-info p { color: var(--text-muted); font-size: 15px; line-height: 1.7; margin-bottom: 28px; }
+  .booking-perks { display: flex; flex-direction: column; gap: 14px; }
+  .booking-perk {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+  }
+  .perk-icon {
+    width: 38px; height: 38px;
+    background: var(--teal-glow);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .perk-icon i { color: var(--teal); font-size: 15px; }
+  .booking-perk span { font-size: 15px; color: var(--text-muted); }
+  .booking-form-card {
+    background: var(--white);
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    box-shadow: var(--shadow);
+  }
+  .booking-form-card h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--text-main);
+    background: var(--gray-bg);
+    outline: none;
+    transition: var(--transition);
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--teal);
+    box-shadow: var(--shadow-teal);
+    background: var(--white);
+  }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 24px;
+  }
+  .form-success i { font-size: 48px; color: var(--green); margin-bottom: 12px; }
+  .form-success h4 { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--navy); }
+
+  /* ——— CONTACT ——— */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .contact-cards { display: flex; flex-direction: column; gap: 16px; }
+  .contact-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 20px 22px;
+    border: 1.5px solid var(--gray-border);
+    border-radius: var(--radius);
+    background: var(--white);
+  }
+  .contact-card-icon {
+    width: 44px; height: 44px;
+    background: var(--teal-glow);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-card-icon i { color: var(--teal); font-size: 17px; }
+  .contact-card h5 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .contact-card p { font-size: 14px; color: var(--text-muted); }
+  .map-placeholder {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1.5px solid var(--gray-border);
+    height: 300px;
+    background: var(--gray-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .map-placeholder i { font-size: 36px; color: var(--teal); }
+  .map-placeholder p { color: var(--text-muted); font-size: 14px; }
+
+  /* ——— FOOTER ——— */
+  footer {
+    background: var(--navy);
+    padding: 64px 0 24px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 32px;
+  }
+  .footer-brand .nav-logo {
+    color: var(--white);
+    margin-bottom: 16px;
+    display: inline-flex;
+  }
+  .footer-brand p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .footer-socials { display: flex; gap: 10px; }
+  .footer-social {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .footer-social:hover { background: var(--teal); }
+  .footer-social i { color: rgba(255,255,255,0.7); font-size: 14px; }
+  .footer-col h5 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: var(--transition);
+  }
+  .footer-col ul a:hover { color: var(--teal); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-bottom p { font-size: 13px; color: rgba(255,255,255,0.35); }
+  .footer-bottom a { color: var(--teal); text-decoration: none; }
+
+  /* ——— SCROLL ANIMATIONS ——— */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ——— RESPONSIVE ——— */
+  @media (max-width: 960px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-img-wrap { display: none; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .process-steps::before { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-img { display: none; }
+    .metrics-inner { grid-template-columns: repeat(2, 1fr); }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-img-wrap { display: none; }
+    .booking-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .service-detail-card { grid-template-columns: 1fr; }
+    .sdcard-price { text-align: left; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .services-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .team-grid { grid-template-columns: 1fr; }
+    .mission-vision { grid-template-columns: 1fr; }
+    .testi-card { padding: 28px 24px; }
+    .hero-stats { flex-direction: column; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/><path d="M11 6h2v2h-2zM11 16h2v2h-2z" opacity=".4"/></svg>
+        </div>
+        Jaymaish <span>Vet</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#booking" class="btn btn-primary nav-cta">Book Appointment</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="#booking" class="btn btn-primary" onclick="closeMobile()">Book Appointment</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-grid-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          <span>Advanced Veterinary Care</span>
+        </div>
+        <h1 class="hero-title">Modern Veterinary Care <em>Powered by Precision</em></h1>
+        <p class="hero-sub">Combining cutting-edge diagnostics with compassionate care. Your pet deserves nothing less than the best — fast, accurate, and reliable.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary"><i class="fa-regular fa-calendar-check"></i> Book Appointment</a>
+          <a href="#contact" class="btn btn-outline" style="color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.2);">Get Consultation</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">1,000+</div>
+            <div class="hero-stat-label">Consultations</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">500+</div>
+            <div class="hero-stat-label">Treatments</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">10+</div>
+            <div class="hero-stat-label">Years Experience</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <img class="hero-img-main"
+          src="https://images.unsplash.com/photo-1612531385446-f7e6d131e1d0?w=700&auto=format&fit=crop"
+          alt="Veterinary professional at work">
+        <div class="hero-img-tag">Open Today</div>
+        <div class="hero-img-card">
+          <div class="hero-img-card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+          <div class="hero-img-card-text">
+            <strong>Pet Health Score</strong>
+            <span>Advanced diagnostics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="tag">Our Services</div>
+      <h2 class="section-title">Comprehensive Care for Every Pet</h2>
+      <p class="section-sub">From routine check-ups to advanced surgery, Jaymaish Vet provides the full spectrum of veterinary services with precision and care.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><i class="fa-solid fa-microscope"></i></div>
+        <h3>Advanced Diagnostics</h3>
+        <p>State-of-the-art imaging, lab testing, and diagnostic tools for fast and accurate results.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><i class="fa-solid fa-shield-heart"></i></div>
+        <h3>Preventive Care</h3>
+        <p>Regular wellness exams and health monitoring to keep your pet healthy and disease-free.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon"><i class="fa-solid fa-scalpel"></i></div>
+        <h3>Surgery</h3>
+        <p>Minimally invasive and complex surgical procedures performed by experienced veterinary surgeons.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><i class="fa-solid fa-truck-medical"></i></div>
+        <h3>Emergency Care</h3>
+        <p>Round-the-clock emergency services with rapid response teams ready for critical cases.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><i class="fa-solid fa-syringe"></i></div>
+        <h3>Vaccinations</h3>
+        <p>Complete vaccination schedules tailored to your pet's species, breed, and lifestyle requirements.</p>
+      </div>
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-icon"><i class="fa-solid fa-teeth"></i></div>
+        <h3>Dental Care</h3>
+        <p>Professional dental cleaning, oral health assessments, and treatment for dental disease.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="tag">Simple Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">Getting your pet the best care has never been easier. Four simple steps to complete veterinary support.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal reveal-delay-1">
+        <div class="step-num" data-num="1"><i class="fa-regular fa-calendar"></i></div>
+        <h4>Book Appointment</h4>
+        <p>Schedule online or by phone at your preferred date and time.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <div class="step-num" data-num="2"><i class="fa-solid fa-stethoscope"></i></div>
+        <h4>Consultation & Diagnosis</h4>
+        <p>Thorough examination using our advanced diagnostic tools.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <div class="step-num" data-num="3"><i class="fa-solid fa-file-medical"></i></div>
+        <h4>Treatment Plan</h4>
+        <p>Personalized care plan developed specifically for your pet.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-4">
+        <div class="step-num" data-num="4"><i class="fa-solid fa-rotate"></i></div>
+        <h4>Follow-Up Care</h4>
+        <p>Continuous monitoring and support throughout recovery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-img reveal">
+        <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?w=700&auto=format&fit=crop" alt="Modern veterinary clinic">
+        <div class="why-img-badge">
+          <strong>10+</strong>
+          <span>Years of Trusted Care</span>
+        </div>
+      </div>
+      <div>
+        <div class="tag">Why Choose Us</div>
+        <h2 class="section-title">Built for Precision. Driven by Compassion.</h2>
+        <p class="section-sub" style="margin-bottom: 28px;">We combine medical expertise with advanced technology to deliver outcomes that matter — for you and your pet.</p>
+        <div class="why-features">
+          <div class="why-feature reveal reveal-delay-1">
+            <div class="why-feature-icon"><i class="fa-solid fa-microchip"></i></div>
+            <div>
+              <h4>Advanced Equipment</h4>
+              <p>Digital X-rays, ultrasound, in-house labs, and more for fast, accurate diagnosis.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal reveal-delay-2">
+            <div class="why-feature-icon"><i class="fa-solid fa-bullseye"></i></div>
+            <div>
+              <h4>Accurate Diagnostics</h4>
+              <p>Precision-driven diagnostics mean better treatment decisions and faster recoveries.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal reveal-delay-3">
+            <div class="why-feature-icon"><i class="fa-solid fa-user-doctor"></i></div>
+            <div>
+              <h4>Experienced Team</h4>
+              <p>Our certified veterinarians bring years of specialized training and clinical experience.</p>
+            </div>
+          </div>
+          <div class="why-feature reveal reveal-delay-4">
+            <div class="why-feature-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div>
+              <h4>Efficient Service</h4>
+              <p>Streamlined processes ensure minimal wait times and maximum focus on your pet's care.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="section" id="metrics">
+  <div class="container">
+    <div class="metrics-inner">
+      <div class="metric-item reveal reveal-delay-1">
+        <div class="metric-num" data-target="1000">0<sup>+</sup></div>
+        <div class="metric-divider"></div>
+        <div class="metric-label">Successful Consultations</div>
+      </div>
+      <div class="metric-item reveal reveal-delay-2">
+        <div class="metric-num" data-target="500">0<sup>+</sup></div>
+        <div class="metric-divider"></div>
+        <div class="metric-label">Treatments Completed</div>
+      </div>
+      <div class="metric-item reveal reveal-delay-3">
+        <div class="metric-num" data-target="10">0<sup>+</sup></div>
+        <div class="metric-divider"></div>
+        <div class="metric-label">Years of Experience</div>
+      </div>
+      <div class="metric-item reveal reveal-delay-4">
+        <div class="metric-num" data-target="98">0<sup>%</sup></div>
+        <div class="metric-divider"></div>
+        <div class="metric-label">Client Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header center reveal">
+      <div class="tag">Client Stories</div>
+      <h2 class="section-title">Trusted by Pet Owners</h2>
+    </div>
+    <div class="testi-slider reveal">
+      <div class="testi-track" id="testiTrack">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="testi-text">Jaymaish Vet gave my dog Max a new lease on life. The diagnostics were incredibly thorough, and the treatment plan was explained clearly. The team is professional, warm, and genuinely care about your pet's wellbeing.</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><i class="fa-solid fa-user"></i></div>
+            <div>
+              <div class="testi-author-name">Sarah Wanjiku</div>
+              <div class="testi-author-role">Dog Owner · Nairobi</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="testi-text">I brought my cat in for an emergency and the response was immediate. The equipment here is impressive — digital scans, quick lab results. I knew exactly what was happening every step of the way. Outstanding service.</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><i class="fa-solid fa-user"></i></div>
+            <div>
+              <div class="testi-author-name">James Omondi</div>
+              <div class="testi-author-role">Cat Owner · Mombasa</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+          <p class="testi-text">The veterinary team at Jaymaish is exceptional. Very knowledgeable, compassionate, and efficient. My rabbit received surgery and the follow-up care was handled beautifully. I wouldn't take my pets anywhere else.</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><i class="fa-solid fa-user"></i></div>
+            <div>
+              <div class="testi-author-name">Amina Hassan</div>
+              <div class="testi-author-role">Rabbit Owner · Kisumu</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-controls">
+      <button class="testi-dot active" onclick="goSlide(0)"></button>
+      <button class="testi-dot" onclick="goSlide(1)"></button>
+      <button class="testi-dot" onclick="goSlide(2)"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img class="about-img-main"
+          src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=700&auto=format&fit=crop"
+          alt="Veterinary team">
+        <img class="about-img-secondary"
+          src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=300&auto=format&fit=crop"
+          alt="Happy pet">
+      </div>
+      <div>
+        <div class="tag">About Jaymaish Vet</div>
+        <h2 class="section-title">Where Innovation Meets Compassionate Care</h2>
+        <p style="color: var(--text-muted); font-size: 15px; line-height: 1.75; margin-bottom: 16px;">Founded with a commitment to elevating veterinary standards, Jaymaish Vet blends modern medical technology with a deep passion for animal health. We believe every pet deserves access to world-class care.</p>
+        <p style="color: var(--text-muted); font-size: 15px; line-height: 1.75;">Our team of certified specialists is equipped with the tools and knowledge to diagnose faster, treat smarter, and follow up more effectively than ever before.</p>
+        <div class="mission-vision">
+          <div class="mv-card reveal reveal-delay-1">
+            <h5>Our Mission</h5>
+            <p>To deliver precise, compassionate veterinary care that gives every pet the healthiest life possible.</p>
+          </div>
+          <div class="mv-card reveal reveal-delay-2">
+            <h5>Our Vision</h5>
+            <p>To be the most trusted, technology-forward veterinary clinic across East Africa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- TEAM -->
+    <div class="section-header center reveal" style="margin-top: 80px; margin-bottom: 40px;">
+      <div class="tag">Our Team</div>
+      <h2 class="section-title">The Experts Behind Your Pet's Health</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal reveal-delay-1">
+        <img class="team-avatar"
+          src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&auto=format&fit=crop&face"
+          alt="Dr. Jayma Ochieng">
+        <h4>Dr. Jayma Ochieng</h4>
+        <p>Lead Veterinarian & Surgeon</p>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <img class="team-avatar"
+          src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&auto=format&fit=crop"
+          alt="Dr. Michael Aisha">
+        <h4>Dr. Michael Aisha</h4>
+        <p>Diagnostic Specialist</p>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <img class="team-avatar"
+          src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=200&auto=format&fit=crop"
+          alt="Dr. Priya Mwangi">
+        <h4>Dr. Priya Mwangi</h4>
+        <p>Preventive Care & Wellness</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAILED SERVICES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Full Service Listing</div>
+      <h2 class="section-title">Everything Your Pet Needs</h2>
+      <p class="section-sub">Each service is delivered with clinical precision, by specialists who truly care.</p>
+    </div>
+    <div class="services-detailed">
+      <div class="service-detail-card reveal">
+        <div class="sdcard-icon"><i class="fa-solid fa-microscope"></i></div>
+        <div class="sdcard-info">
+          <h3>Advanced Diagnostics</h3>
+          <p>Digital imaging, blood panels, urinalysis, and pathology services available on-site for rapid results.</p>
+          <div class="sdcard-benefits">
+            <span class="benefit-tag">Digital X-Ray</span>
+            <span class="benefit-tag">Ultrasound</span>
+            <span class="benefit-tag">In-house Lab</span>
+            <span class="benefit-tag">Fast Results</span>
+          </div>
+        </div>
+        <div class="sdcard-price">
+          <div class="price-label">Starting from</div>
+          <div class="price-value">KES 3,500</div>
+          <a href="#booking" class="btn btn-primary" style="font-size: 13px; padding: 10px 18px;">Book Now</a>
+        </div>
+      </div>
+      <div class="service-detail-card reveal">
+        <div class="sdcard-icon"><i class="fa-solid fa-shield-heart"></i></div>
+        <div class="sdcard-info">
+          <h3>Preventive Care & Wellness</h3>
+          <p>Routine check-ups, parasite control, dietary guidance, and health optimization tailored to your pet.</p>
+          <div class="sdcard-benefits">
+            <span class="benefit-tag">Wellness Exams</span>
+            <span class="benefit-tag">Parasite Control</span>
+            <span class="benefit-tag">Nutrition Plans</span>
+          </div>
+        </div>
+        <div class="sdcard-price">
+          <div class="price-label">Starting from</div>
+          <div class="price-value">KES 2,000</div>
+          <a href="#booking" class="btn btn-primary" style="font-size: 13px; padding: 10px 18px;">Book Now</a>
+        </div>
+      </div>
+      <div class="service-detail-card reveal">
+        <div class="sdcard-icon"><i class="fa-solid fa-scalpel"></i></div>
+        <div class="sdcard-info">
+          <h3>Surgical Services</h3>
+          <p>From routine procedures like spaying and neutering to complex orthopedic and soft-tissue surgery.</p>
+          <div class="sdcard-benefits">
+            <span class="benefit-tag">Soft Tissue</span>
+            <span class="benefit-tag">Orthopedics</span>
+            <span class="benefit-tag">Post-op Care</span>
+          </div>
+        </div>
+        <div class="sdcard-price">
+          <div class="price-label">Starting from</div>
+          <div class="price-value">KES 8,000</div>
+          <a href="#booking" class="btn btn-primary" style="font-size: 13px; padding: 10px 18px;">Book Now</a>
+        </div>
+      </div>
+      <div class="service-detail-card reveal">
+        <div class="sdcard-icon"><i class="fa-solid fa-truck-medical"></i></div>
+        <div class="sdcard-info">
+          <h3>Emergency Services</h3>
+          <p>24/7 emergency response with critical care units and resuscitation equipment always on standby.</p>
+          <div class="sdcard-benefits">
+            <span class="benefit-tag">24/7 Available</span>
+            <span class="benefit-tag">Critical Care</span>
+            <span class="benefit-tag">Rapid Response</span>
+          </div>
+        </div>
+        <div class="sdcard-price">
+          <div class="price-label">Emergency</div>
+          <div class="price-value">Call Us</div>
+          <a href="tel:+254700000000" class="btn btn-primary" style="font-size: 13px; padding: 10px 18px;">Call Now</a>
+        </div>
+      </div>
+      <div class="service-detail-card reveal">
+        <div class="sdcard-icon"><i class="fa-solid fa-syringe"></i></div>
+        <div class="sdcard-info">
+          <h3>Vaccinations</h3>
+          <p>Core and non-core vaccines administered on schedule with full documentation and reminders.</p>
+          <div class="sdcard-benefits">
+            <span class="benefit-tag">Core Vaccines</span>
+            <span class="benefit-tag">Travel Vaccines</span>
+            <span class="benefit-tag">Digital Records</span>
+          </div>
+        </div>
+        <div class="sdcard-price">
+          <div class="price-label">Starting from</div>
+          <div class="price-value">KES 1,500</div>
+          <a href="#booking" class="btn btn-primary" style="font-size: 13px; padding: 10px 18px;">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="section" id="booking">
+  <div class="container">
+    <div class="booking-grid">
+      <div class="booking-info reveal">
+        <div class="tag">Appointments</div>
+        <h3>Book Your Pet's Visit Today</h3>
+        <p>Fill in the form and our team will confirm your appointment within 2 hours. Walk-ins welcome but booking guarantees priority service.</p>
+        <div class="booking-perks">
+          <div class="booking-perk">
+            <div class="perk-icon"><i class="fa-solid fa-clock"></i></div>
+            <span>Appointments confirmed within 2 hours</span>
+          </div>
+          <div class="booking-perk">
+            <div class="perk-icon"><i class="fa-solid fa-star"></i></div>
+            <span>Priority service for booked clients</span>
+          </div>
+          <div class="booking-perk">
+            <div class="perk-icon"><i class="fa-solid fa-bell"></i></div>
+            <span>SMS & email reminders sent automatically</span>
+          </div>
+          <div class="booking-perk">
+            <div class="perk-icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <span>Free rescheduling up to 24 hours before</span>
+          </div>
+        </div>
+      </div>
+      <div class="booking-form-card reveal">
+        <h4>Request an Appointment</h4>
+        <div id="bookingFormWrap">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" placeholder="+254 7XX XXX XXX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Pet Type</label>
+              <select>
+                <option value="">Select pet</option>
+                <option>Dog</option>
+                <option>Cat</option>
+                <option>Rabbit</option>
+                <option>Bird</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Service Needed</label>
+              <select>
+                <option value="">Select service</option>
+                <option>Diagnostics</option>
+                <option>Preventive Care</option>
+                <option>Surgery</option>
+                <option>Emergency Care</option>
+                <option>Vaccination</option>
+                <option>Dental Care</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Preferred Date</label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>Additional Notes</label>
+            <textarea placeholder="Tell us more about your pet's condition..."></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="submitBooking()">
+            <i class="fa-regular fa-calendar-check"></i> Confirm Appointment
+          </button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <i class="fa-solid fa-circle-check"></i>
+          <h4>Appointment Requested!</h4>
+          <p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">We'll confirm your booking within 2 hours. Check your email for details.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-alt" id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Get In Touch</div>
+      <h2 class="section-title">Contact Jaymaish Vet</h2>
+      <p class="section-sub">We're always here for your pet. Reach out via any channel that works for you.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-cards">
+          <div class="contact-card reveal reveal-delay-1">
+            <div class="contact-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <h5>Location</h5>
+              <p>Jaymaish Vet Complex, Westlands Road<br>Nairobi, Kenya</p>
+            </div>
+          </div>
+          <div class="contact-card reveal reveal-delay-2">
+            <div class="contact-card-icon"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <h5>Phone</h5>
+              <p>+254 700 000 000<br>+254 711 000 000 (Emergency)</p>
+            </div>
+          </div>
+          <div class="contact-card reveal reveal-delay-3">
+            <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <h5>Email</h5>
+              <p>info@jaymaishvet.co.ke<br>emergency@jaymaishvet.co.ke</p>
+            </div>
+          </div>
+          <div class="contact-card reveal reveal-delay-4">
+            <div class="contact-card-icon"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <h5>Working Hours</h5>
+              <p>Mon – Fri: 8:00 AM – 8:00 PM<br>Sat – Sun: 9:00 AM – 5:00 PM<br><strong style="color: var(--green);">Emergency: 24/7</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="map-placeholder">
+          <i class="fa-solid fa-map-location-dot"></i>
+          <p>Jaymaish Vet — Westlands, Nairobi</p>
+          <a href="https://maps.google.com" target="_blank" class="btn btn-primary" style="font-size: 13px; padding: 10px 20px; margin-top: 4px;">
+            <i class="fa-solid fa-map"></i> Open in Google Maps
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+          </div>
+          Jaymaish <span>Vet</span>
+        </a>
+        <p>Modern veterinary care combining advanced diagnostics with genuine compassion. Your pet's health is our highest priority.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="footer-social"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="footer-social"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="footer-social"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#booking">Book Appointment</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Diagnostics</a></li>
+          <li><a href="#services">Preventive Care</a></li>
+          <li><a href="#services">Surgery</a></li>
+          <li><a href="#services">Emergency Care</a></li>
+          <li><a href="#services">Vaccinations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+254700000000">+254 700 000 000</a></li>
+          <li><a href="mailto:info@jaymaishvet.co.ke">info@jaymaishvet.co.ke</a></li>
+          <li><a href="#">Westlands, Nairobi</a></li>
+          <li><a href="#">Mon–Fri: 8am – 8pm</a></li>
+          <li><a href="#" style="color: var(--green);">Emergency: 24/7</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Jaymaish Vet. All rights reserved.</p>
+      <p>Built by <a href="https://madshaqdigitalpr.com" target="_blank">Madshaq Digital PR</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ——— MOBILE MENU ———
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() { mobileMenu.classList.remove('open'); }
+
+  // ——— SCROLL REVEAL ———
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  // ——— COUNTER ANIMATION ———
+  const counters = document.querySelectorAll('.metric-num[data-target]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !e.target.dataset.counted) {
+        e.target.dataset.counted = true;
+        const target = parseInt(e.target.dataset.target);
+        const suffix = e.target.querySelector('sup').outerHTML;
+        let count = 0;
+        const step = Math.ceil(target / 50);
+        const interval = setInterval(() => {
+          count = Math.min(count + step, target);
+          e.target.innerHTML = count + suffix;
+          if (count >= target) clearInterval(interval);
+        }, 30);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterObserver.observe(el));
+
+  // ——— TESTIMONIAL SLIDER ———
+  let currentSlide = 0;
+  const track = document.getElementById('testiTrack');
+  const dots = document.querySelectorAll('.testi-dot');
+  function goSlide(n) {
+    currentSlide = n;
+    track.style.transform = `translateX(-${n * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === n));
+  }
+  setInterval(() => { goSlide((currentSlide + 1) % 3); }, 5000);
+
+  // ——— BOOKING FORM ———
+  function submitBooking() {
+    document.getElementById('bookingFormWrap').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+    setTimeout(() => {
+      document.getElementById('formSuccess').style.display = 'none';
+      document.getElementById('bookingFormWrap').style.display = 'block';
+    }, 5000);
+  }
+</script>
+</body>
+</html>
